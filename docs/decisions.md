@@ -10,6 +10,23 @@ are preserved in the [archive](https://github.com/juanmasacova/UAV-AGUILA/blob/m
 
 ---
 
+## General arrangement
+
+Everything below, drawn. Blue is decided; orange is a symbol with the rule that will set it.
+The sheet is generated from the same design state as every table on this site, so a parameter
+that stops being `None` in `analysis/aguila.py` turns from a symbol into a dimension here
+without anyone redrawing anything.
+
+<figure class="viz-fig" markdown="0">
+<img src="../assets/general-arrangement.svg" alt="Three-view general arrangement of UAV AGUILA
+showing plan, side and front views, a tail rotor yaw detail, a block of decided parameters and
+a block of undecided ones." style="width:100%;background:#fff;border-radius:4px"/>
+<figcaption>General arrangement, Revision 1. Drawn to an illustrative proportion so the views
+read — scale nothing off it, use the rules.</figcaption>
+</figure>
+
+---
+
 ## D1 — Yaw effector { #d1-yaw }
 
 **Closed. The tail rotor tilts sideways. The wing rotors do pitch and roll only.**
