@@ -12,11 +12,11 @@
 | Cruise speed | <span class="tbd">not yet determined</span> |
 | Chord Reynolds number | <span class="tbd">not yet determined</span> |
 | Propeller diameter | 11 in |
-| Thrust required per motor | <span class="tbd">not yet determined</span> |
+| Thrust required per motor | 1,140 g |
 | Hover power | 243 W |
 | Cruise power | <span class="tbd">not yet determined</span> |
 | Battery | <span class="tbd">not yet determined</span> |
 | Endurance | <span class="tbd">not yet determined</span> |
 | Still-air range | <span class="tbd">not yet determined</span> |
 
-<p class="generated-note">3 of 16 parameters determined. Blank entries are genuinely undecided — nothing here is a placeholder value.</p>
+<p class="generated-note">4 of 16 parameters determined. Blank entries are genuinely undecided — nothing here is a placeholder value.</p>

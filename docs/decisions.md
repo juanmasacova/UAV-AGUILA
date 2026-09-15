@@ -173,6 +173,76 @@ strategy into a decision.
 rotors and are the one actuator whose failure drops the aircraft. They are the same AGFRC
 B26CLM V2 in all three builds.
 
+## D7 — Hover thrust-to-weight floor { #d7-tw }
+
+**Closed. T/W ≥ 1.8.** Set by control authority. Climb rate does not enter into it.
+
+The intuition that T/W is about *lifting* is wrong. Climb is satisfied long before anything
+else: even at T/W 1.6, with half the headroom reserved for attitude, the aircraft still has
+2.9 m/s² of vertical acceleration, which is far more than a 2 m landing box ever asks for.
+
+What actually binds is **how much thrust a rotor has left over to argue with a gust.** A rotor
+hovering at $T_h$ can push up by $T_{max} - T_h$ and pull down by $T_h - T_{min}$, where
+$T_{min}$ is the lowest thrust it can be commanded to and still respond usefully. Those two
+numbers are the attitude controller's budget, and they should be equal — if they are not, the
+controller saturates in one direction before the other, and it does so in the moment it is
+working hardest. Setting them equal:
+
+$$\frac{T}{W} = \frac{2}{1 + f}, \qquad f = T_{min}/T_{max}$$
+
+| Minimum rotor thrust $f$ | Symmetric T/W |
+|---|---|
+| 0 % (rotor may stop) | 2.00 |
+| 5 % | 1.90 |
+| **11 %** | **1.80** |
+| 15 % | 1.74 |
+| 20 % | 1.67 |
+
+A rotor commanded near zero thrust is not a control effector — the motor unloads, the response
+goes nonlinear and the ESC is slow off the bottom — so $f = 0$ is not real. An 11 % floor is
+honest for this hardware, and it lands on **T/W 1.8**. That the number agrees with common
+multirotor practice is a check, not the reason.
+
+**What it demands, and what is available.** 1.8 × 1.9 kg ÷ 3 = **1140 g per rotor**. The
+MN3110 on the 11 × 3.7 delivers **1260 g** — 10.5 % margin, and a hardware ceiling of T/W 1.99.
+Sizing to 2.0 would have left 0.5 %, i.e. none.
+
+## D5 — Rotor layout { #d5-layout }
+
+**Closed as a relation, open as a dimension. The tail rotor arm is twice the wing rotor arm.**
+
+Two equations fix the loading completely. Vertical equilibrium, $2T_w + T_t = W$, and pitch
+trim about the CG, $2T_w x_w = T_t x_t$. Solving:
+
+$$T_w = \frac{W\,x_t}{2(x_t + x_w)}, \qquad T_t = \frac{W\,x_w}{x_t + x_w}$$
+
+All three rotors are the same part, so the aircraft is limited by whichever one is loaded
+hardest — and they are equally loaded only when $x_t = 2x_w$. The single rotor balancing two
+needs twice the arm.
+
+This is not just tidy. Feeding D7's 1140 g requirement back through it:
+
+| $x_t / x_w$ | Wing rotor | Tail rotor | Hardest rotor needs, at T/W 1.8 |
+|---|---|---|---|
+| 1.5 | 570 g | 760 g | 1368 g — **exceeds the motor** |
+| **2.0** | **633 g** | **633 g** | **1140 g of 1260 available** |
+| 2.5 | 679 g | 543 g | 1221 g — 3 % margin |
+| 3.0 | 712 g | 475 g | 1282 g — **exceeds the motor** |
+
+The chosen hardware only tolerates $x_t/x_w$ between about **1.7 and 2.8**, and 2.0 is the
+middle of that window as well as its optimum. Put the CG one third of the way back from the
+wing rotor line to the tail rotor, and everything else follows.
+
+**The spanwise station has a floor, not yet a value.** An 11 inch disk is 140 mm in radius, so
+$y_{motor} \geq$ fuselage half-width + 140 mm + a clearance gap — about **220 mm** for a 100 mm
+wide fuselage. Below that the discs hit the body.
+
+**What is still open** is the absolute scale. The ratio holds at any size; the length of the
+tail boom is a trade between yaw authority (a 0.45 m arm at 20° of tilt gives 0.96 N·m, a
+0.65 m arm gives 1.4 N·m) and the pitch inertia and boom mass that a longer tail costs. It
+cannot be closed until the fuselage and wing exist, and the yaw *acceleration* that decides
+whether it is enough needs the span, which is D8.
+
 ---
 
 ## Design point
@@ -191,9 +261,8 @@ Nothing below is decided.
 
 | # | Decision | Blocked by |
 |---|---|---|
-| D5 | Rotor layout and tail moment arm | Frame geometry |
-| D6 | Tail tilt travel, servo and pivot | D5 |
-| D7 | Hover thrust-to-weight requirement | Should be set *before* sizing, not after |
+| D5b | Tail boom length, and with it the absolute rotor stations | Fuselage and wing scale. The 2:1 ratio is already fixed |
+| D6 | Tail tilt travel, servo and pivot | D5b, and the yaw inertia, which needs the span |
 | D8 | Wing area, span, aspect ratio | A chosen wing loading |
 | D9 | Airfoil | Operating Reynolds number, which needs the chord |
 | D10 | Battery capacity | Mass budget and a measured cruise efficiency |

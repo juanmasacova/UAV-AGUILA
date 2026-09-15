@@ -78,7 +78,8 @@ PARAMS = {
     "S":            None,   # wing area, m^2
     "AR":           None,   # aspect ratio
     "y_motor":      None,   # wing rotor spanwise station, m
-    "x_tail_rotor": None,   # tail rotor arm from CG, m
+    "x_wing_rotor": None,   # wing rotor longitudinal arm AHEAD of CG, m
+    "x_tail_rotor": None,   # tail rotor arm BEHIND CG, m - see equal_load_tail_arm()
     "tail_tilt_max_deg": None,  # tail rotor's sideways yaw-tilt travel, deg - mechanism not built yet
     "prop_in":      11,     # DECIDED: 11 in - MS1101. The 10 in needed ~10,250 RPM for T/W 1.8,
                             # which is APC's published ceiling for a 10 in multirotor prop
@@ -103,7 +104,8 @@ PARAMS = {
     "batt_dod":        None,
 
     # --- Requirement thresholds (provisional until sizing) ---
-    "TW_min":        None,  # hover thrust-to-weight floor
+    "TW_min":        1.8,   # DECIDED: hover thrust-to-weight floor. Set by control authority,
+                            # not by climb rate - see symmetric_authority_TW()
     "WL_max":        None,  # wing loading ceiling, kg/m^2
     "mission_km":    4.0,   # DECIDED: total flight distance, not radius
 }
@@ -350,6 +352,51 @@ def yaw_couple_tail_tilt(m=None, tilt_deg=None, x=None):
         return None
     T_tail = m * G / PARAMS["n_rotors"]
     return T_tail * math.sin(math.radians(tilt_deg)) * x
+
+
+def symmetric_authority_TW(floor_frac):
+    """Hover T/W at which a rotor's upward and downward thrust headroom are equal.
+
+    A rotor hovering at T_h can push up by (T_max - T_h) and pull down by
+    (T_h - T_min), where T_min = floor_frac * T_max is the lowest thrust the
+    rotor can be commanded to and still respond usefully. Setting those equal
+    gives T_h = T_max (1 + floor_frac) / 2, so T/W = 2 / (1 + floor_frac).
+
+    Below this the aircraft runs out of UP authority first; above it, DOWN.
+    Either way the attitude controller saturates asymmetrically, which is the
+    thing that actually bites in a gust, so this is the floor worth hitting.
+    Climb rate does not set the requirement - it is satisfied long before.
+    """
+    return 2 / (1 + floor_frac)
+
+
+def rotor_load_split(x_wing=None, x_tail=None, m=None):
+    """Hover thrust carried by ONE wing rotor and by the tail rotor, N.
+
+    Two equations, two unknowns: vertical equilibrium 2*Tw + Tt = W, and pitch
+    trim about the CG 2*Tw*x_wing = Tt*x_tail. Arms are positive distances,
+    wing rotors ahead of the CG and the tail rotor behind it.
+
+    The rotors are identical, so the aircraft is limited by whichever one is
+    loaded hardest. They are equally loaded only when x_tail = 2 * x_wing.
+    """
+    m = PARAMS["MTOW"] if m is None else m
+    x_wing = PARAMS["x_wing_rotor"] if x_wing is None else x_wing
+    x_tail = PARAMS["x_tail_rotor"] if x_tail is None else x_tail
+    if m is None or x_wing is None or x_tail is None:
+        return None
+    W = m * G
+    return (W * x_tail / (2 * (x_tail + x_wing)),
+            W * x_wing / (x_tail + x_wing))
+
+
+def equal_load_tail_arm(x_wing):
+    """Tail rotor arm that loads all three rotors equally, m.
+
+    Falls straight out of rotor_load_split: two rotors on one side of the CG
+    balancing one on the other means the single rotor needs twice the arm.
+    """
+    return None if x_wing is None else 2 * x_wing
 
 
 def yaw_accel_deg_s2(couple, m=None):
