@@ -37,24 +37,25 @@ IN2M = 0.0254        # inches to metres
 #: Each entry is a real decision with a real basis. Nothing goes here that has
 #: not been chosen deliberately and recorded in docs/program/decision-log.md.
 DECIDED = {
-    "mission": "Carry one 33 cl beverage can to a GPS waypoint, release it, return",
-    "vtol": "Required. Takeoff and landing footprint within 1.5 m",
-    "configuration": "Tilt-wing bicopter - straight wing rotating as a unit, one motor per side",
-    "wing_planform": "Straight (unswept), constant or near-constant chord",
+    "mission": "Carry one 33 cl beverage can to a commanded point, release it, return",
+    "vtol": "Required. Takeoff and landing footprint within 2 m",
+    "configuration": "Fixed wing, tilting rotors - REV 1, layout study open",
+    "n_rotors_decided": "Three - two on the wing, one at the tail",
     "autonomy": "Waypoint autonomy - operator uploads a mission, aircraft flies it",
-    "yaw_effector": "Differential nacelle tilt (see control-authority analysis)",
-    "manufacture": "Every structural part printable on a Bambu Lab A1, 256 mm cube",
-    "sourcing": "Components orderable from Amazon US, or already owned",
-    "propeller": "10 inch, two blades - see the propulsion study",
-    "motor": "iFlight Helion 10 / XING2 3110, 900 Kv, 77 g - 2 off",
-    "battery_chemistry": "6S LiPo - packs already owned",
+    "drop_accuracy": "3 m from the commanded point; 5 m acceptable threshold",
+    "programme": "Five capability blocks - hover, hover delivery, wing-borne, transition, range",
+    "design_point": "Sized for the full 4 km mission from the start; blocks are a test strategy",
+    "range_form": "4 km of flight distance, flown as a circuit within visual line of sight",
+    "manufacture": "UNC Charlotte Fab Lab - laser cutting, CNC, 3D printing. Not print-only",
+    "sourcing": "Components orderable from consumer retail, or already owned",
     "fpv": "No onboard video in Block 1",
     "donor_policy": "The existing 5-inch FPV quad is not disassembled",
+    "yaw_effector": "Tail rotor tilts sideways for yaw; wing rotors are pitch/roll only",
 }
 
 #: Payload is the one hard physical number the mission gives us for free.
 PAYLOAD = {
-    "can_full_g": 370,      # 33 cl aluminium can, filled. To be confirmed on a scale.
+    "can_full_g": 385,      # 33 cl can measured at 370 g; 385 g carries US 12 oz margin
     "carrier_g": None,      # release mechanism - not designed yet
 }
 
@@ -68,10 +69,12 @@ PARAMS = {
     # --- Geometry ---
     "S":            None,   # wing area, m^2
     "AR":           None,   # aspect ratio
-    "y_motor":      None,   # motor spanwise station, m
-    "prop_in":      10,     # DECIDED: 10 inch (Propulsion Study 02)
-    "n_rotors":     2,      # DECIDED: two motors
-    "tilt_diff_deg": None,  # nacelle differential travel for yaw, deg
+    "y_motor":      None,   # wing rotor spanwise station, m
+    "x_tail_rotor": None,   # tail rotor arm from CG, m
+    "tail_tilt_max_deg": None,  # tail rotor's sideways yaw-tilt travel, deg - mechanism not built yet
+    "prop_in":      None,   # REOPENED - three rotors changes the disk loading
+    "n_rotors":     3,      # DECIDED: three rotors
+    "rotor_offset": None,   # rotor disk offset ahead of the wing LE, m - sets download
 
     # --- Mass ---
     "MTOW":         None,   # kg
@@ -80,19 +83,20 @@ PARAMS = {
     "CL_max":       None,   # depends on airfoil - not selected
     "LD_cruise":    None,   # depends on configuration detail - not estimated
     "V_cruise":     None,   # m/s
+    "download_frac": None,  # rotor download as a fraction of hover thrust - Study 04
 
     # --- Propulsion / energy ---
-    "figure_of_merit": None,
+    "figure_of_merit": 0.494,  # KEPT: calibrated in Rev 0, configuration-independent
     "eta_prop":        None,
     "eta_elec":        None,
-    "batt_cells":      6,      # DECIDED: 6S, packs already owned
+    "batt_cells":      None,   # REOPENED with the motor
     "batt_mAh":        None,
     "batt_dod":        None,
 
     # --- Requirement thresholds (provisional until sizing) ---
     "TW_min":        None,  # hover thrust-to-weight floor
     "WL_max":        None,  # wing loading ceiling, kg/m^2
-    "yaw_accel_min": None,  # hover yaw authority floor, deg/s^2
+    "mission_km":    4.0,   # DECIDED: total flight distance, not radius
 }
 
 
@@ -322,15 +326,21 @@ def yaw_inertia(m=None):
     return m * (b / 2) ** 2 / 3 + 0.05
 
 
-def yaw_couple_nacelle_tilt(m=None, diff_deg=None, y=None):
-    """Yaw couple from differential nacelle tilt, N.m."""
+def yaw_couple_tail_tilt(m=None, tilt_deg=None, x=None):
+    """Yaw couple from tilting the tail rotor sideways, N.m.
+
+    Superseded the Rev 0 approach (differential tilt of the two wing rotors),
+    which cannot isolate yaw from the pitch/roll thrust allocation on an odd
+    rotor count. The tail rotor sits off the yaw axis at x_tail_rotor and does
+    nothing else, so its sideways tilt is a dedicated, decoupled effector.
+    """
     m = PARAMS["MTOW"] if m is None else m
-    diff_deg = PARAMS["tilt_diff_deg"] if diff_deg is None else diff_deg
-    y = PARAMS["y_motor"] if y is None else y
-    if m is None or diff_deg is None or y is None:
+    tilt_deg = PARAMS["tail_tilt_max_deg"] if tilt_deg is None else tilt_deg
+    x = PARAMS["x_tail_rotor"] if x is None else x
+    if m is None or tilt_deg is None or x is None:
         return None
-    T_per_motor = m * G / PARAMS["n_rotors"]
-    return 2 * T_per_motor * math.sin(math.radians(diff_deg)) * y
+    T_tail = m * G / PARAMS["n_rotors"]
+    return T_tail * math.sin(math.radians(tilt_deg)) * x
 
 
 def yaw_accel_deg_s2(couple, m=None):
@@ -382,10 +392,6 @@ def range_km(hover_s=50):
 #: catalogue mass for a component you have actually selected, or an analysis
 #: you have run. An empty mass budget is an honest mass budget.
 MASS_ITEMS = {
-    # First real component mass in the budget. Manufacturer figure, 77 g each
-    # including wire, from the iFlight and GetFPV specification pages. To be
-    # confirmed on a scale when they arrive.
-    "2x motor, iFlight Helion 10 3110 900 Kv": 0.154,
 }
 
 

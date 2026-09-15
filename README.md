@@ -42,28 +42,36 @@ you cannot tell which of its numbers to trust.
 
 ```bash
 pip install -r requirements.txt
-python analysis/make_tables.py    # regenerate every published table and the progress bar
+python analysis/make_tables.py    # regenerate every published table
 mkdocs serve                      # preview at http://127.0.0.1:8000
 ```
 
 ---
 
-## What is already known
+## Where it stands
 
-Two findings came out of the configuration work. Both are **structural** — they follow from the
-shape of the aircraft rather than its dimensions, so they hold whatever it turns out to weigh.
+**Revision 1, September 2026.** The configuration was reopened and changed: the aircraft is now
+a **fixed wing with three tilting rotors**, not a two-motor tilt-wing. Mission and requirements
+are set; sizing, structure and hardware are open.
 
-**[A rigid two-motor tilt-wing has no yaw control.](https://juanmasacova.github.io/UAV-AGUILA/analysis/control-authority/)**
-Thrust, roll and pitch come free — collective wing tilt *is* the pitch effector. Yaw does not
-exist. The only remaining effector is differential propeller torque, which is weak and fights the
-differential throttle needed for roll. This is a missing control axis, not a tuning problem, and
-it is why the aircraft carries independently tilting nacelles.
+The programme runs as five capability blocks — hover, hover delivery, wing-borne flight,
+transition, range — each flown and written up before the next is attempted.
+**[Mission and requirements →](https://juanmasacova.github.io/UAV-AGUILA/mission/)**
 
-**[The transition passes through a partly stalled wing.](https://juanmasacova.github.io/UAV-AGUILA/analysis/transition-envelope/)**
-While the wing rotates, its angle of attack is essentially the tilt angle — far past stall for
-most of the rotation. Slipstream rescues the immersed part; the rest separates. How much is
-rescued depends on rotor size and mass, neither chosen — but the mechanism already demands
-washout, a gentle-stall airfoil, and a slow transition.
+### Revision 0
+
+The first configuration was a two-motor tilt-wing bicopter, chosen against a trade study that
+scored it 2.55 to 4.70. Four problems surfaced and were patched — no yaw effector, no independent
+pitch effector, no motor redundancy, a transition across a stalled wing — and every one was a
+hover or transition problem. It had been optimised for the only flight phase that was never in
+doubt. Reversed before any hardware was ordered.
+
+The whole record is preserved unedited in
+**[`archive/`](archive/AGUILA-Rev0-tiltwing-archive.pdf)** — 66 pages.
+
+Three results survived the reset because they never depended on the configuration: the propeller
+efficiency model and its 0.494 calibration, the Kv-independence of copper loss, and the finding
+that a wing only earns its mass past about 1.9 km.
 
 ---
 

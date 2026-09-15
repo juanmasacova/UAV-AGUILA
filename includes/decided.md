@@ -2,16 +2,17 @@
 
 | Aspect | Decision |
 |---|---|
-| Mission | Carry one 33 cl beverage can to a GPS waypoint, release it, return |
-| Vtol | Required. Takeoff and landing footprint within 1.5 m |
-| Configuration | Tilt-wing bicopter - straight wing rotating as a unit, one motor per side |
-| Wing planform | Straight (unswept), constant or near-constant chord |
+| Mission | Carry one 33 cl beverage can to a commanded point, release it, return |
+| Vtol | Required. Takeoff and landing footprint within 2 m |
+| Configuration | Fixed wing, tilting rotors - REV 1, layout study open |
+| N rotors decided | Three - two on the wing, one at the tail |
 | Autonomy | Waypoint autonomy - operator uploads a mission, aircraft flies it |
-| Yaw effector | Differential nacelle tilt (see control-authority analysis) |
-| Manufacture | Every structural part printable on a Bambu Lab A1, 256 mm cube |
-| Sourcing | Components orderable from Amazon US, or already owned |
-| Propeller | 10 inch, two blades - see the propulsion study |
-| Motor | iFlight Helion 10 / XING2 3110, 900 Kv, 77 g - 2 off |
-| Battery chemistry | 6S LiPo - packs already owned |
+| Drop accuracy | 3 m from the commanded point; 5 m acceptable threshold |
+| Programme | Five capability blocks - hover, hover delivery, wing-borne, transition, range |
+| Design point | Sized for the full 4 km mission from the start; blocks are a test strategy |
+| Range form | 4 km of flight distance, flown as a circuit within visual line of sight |
+| Manufacture | UNC Charlotte Fab Lab - laser cutting, CNC, 3D printing. Not print-only |
+| Sourcing | Components orderable from consumer retail, or already owned |
 | Fpv | No onboard video in Block 1 |
 | Donor policy | The existing 5-inch FPV quad is not disassembled |
+| Yaw effector | Tail rotor tilts sideways for yaw; wing rotors are pitch/roll only |

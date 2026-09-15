@@ -11,7 +11,7 @@
 | Stall speed | <span class="tbd">not yet determined</span> |
 | Cruise speed | <span class="tbd">not yet determined</span> |
 | Chord Reynolds number | <span class="tbd">not yet determined</span> |
-| Propeller diameter | 10 in |
+| Propeller diameter | <span class="tbd">not yet determined</span> |
 | Thrust required per motor | <span class="tbd">not yet determined</span> |
 | Hover power | <span class="tbd">not yet determined</span> |
 | Cruise power | <span class="tbd">not yet determined</span> |
@@ -19,4 +19,4 @@
 | Endurance | <span class="tbd">not yet determined</span> |
 | Still-air range | <span class="tbd">not yet determined</span> |
 
-<p class="generated-note">1 of 16 parameters determined. Blank entries are genuinely undecided — nothing here is a placeholder value.</p>
+<p class="generated-note">0 of 16 parameters determined. Blank entries are genuinely undecided — nothing here is a placeholder value.</p>
