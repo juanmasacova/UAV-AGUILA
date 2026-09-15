@@ -134,14 +134,18 @@ count; avionics accounts for the entire $296 spread between the cheapest and the
 | Propellers | MS1101, $28 | MS1101, $28 | APC 11×4.5, $18 |
 | **Total** | **$786** | **$538** | **$490** |
 | **Mass** | **625 g** | **540 g** | **490 g** |
-| Availability | **in stock** | sold out everywhere checked | in stock |
+| Availability | **in stock** | **discontinued — Matek EOL** | in stock |
 
 ### Why the dearest one won
 
 It is the only one that can be bought. Every wing-format flight controller in the class —
 Matek H743-WING, Matek F405-WMN, Matek H743-SLIM, SpeedyBee F405 WING — was out of stock or
-discontinued at every US retailer checked. Build B is the best engineering value in the table
-and it cannot be ordered.
+discontinued at every US retailer checked.
+
+Build B is the best engineering value in the table and it cannot be ordered, now or later:
+**Matek lists the F405-WMN as end-of-life** on their own product page, with no named successor.
+It was not a stock gap to wait out. Chasing it would have meant waiting for a board that is
+never coming back.
 
 That leaves A against C, and there the $296 buys three things:
 
@@ -155,9 +159,15 @@ That leaves A against C, and there the $296 buys three things:
   commanded abort — M-07 — on the same radio as manual control. One link, one failure.
 
 **The cost is real and is recorded.** Build A is 135 g heavier, and 135 g of a 1.9 kg aircraft
-is 7 % of the budget, spent on avionics rather than battery. If the F405-WMN restocks before the
-order is placed, D4 is reopened: it saves $248 and 85 g with no processor compromise beyond the
-F4 flash limit.
+is 7 % of the budget, spent on avionics rather than battery. That is the price of the decision
+and it is not recoverable later.
+
+**The lesson, recorded because it nearly went the other way.** The first version of this trade
+treated Build B as the right answer being held up by a restock, and put a stock alert on it. It
+was not out of stock; the part was discontinued. *Sold out* and *end-of-life* look identical on
+a retailer's page and mean completely different things — one is a delay, the other is a closed
+door. Checking the manufacturer rather than the shop took two minutes and turned a waiting
+strategy into a decision.
 
 **Not chosen and worth saying why:** cheaper tilt servos. The two rotor-tilt servos carry the
 rotors and are the one actuator whose failure drops the aircraft. They are the same AGFRC
