@@ -2,7 +2,7 @@
 
 | Parameter | Value |
 |---|---|
-| Maximum takeoff mass | <span class="tbd">not yet determined</span> |
+| Maximum takeoff mass | 1.90 kg |
 | Wing area | <span class="tbd">not yet determined</span> |
 | Span | <span class="tbd">not yet determined</span> |
 | Mean chord | <span class="tbd">not yet determined</span> |
@@ -11,12 +11,12 @@
 | Stall speed | <span class="tbd">not yet determined</span> |
 | Cruise speed | <span class="tbd">not yet determined</span> |
 | Chord Reynolds number | <span class="tbd">not yet determined</span> |
-| Propeller diameter | <span class="tbd">not yet determined</span> |
+| Propeller diameter | 11 in |
 | Thrust required per motor | <span class="tbd">not yet determined</span> |
-| Hover power | <span class="tbd">not yet determined</span> |
+| Hover power | 243 W |
 | Cruise power | <span class="tbd">not yet determined</span> |
 | Battery | <span class="tbd">not yet determined</span> |
 | Endurance | <span class="tbd">not yet determined</span> |
 | Still-air range | <span class="tbd">not yet determined</span> |
 
-<p class="generated-note">0 of 16 parameters determined. Blank entries are genuinely undecided — nothing here is a placeholder value.</p>
+<p class="generated-note">3 of 16 parameters determined. Blank entries are genuinely undecided — nothing here is a placeholder value.</p>

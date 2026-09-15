@@ -102,7 +102,17 @@ def mass_budget():
         for k, v in A.MASS_ITEMS.items():
             t += f"| {k} | {v*1000:.0f} g |\n"
         total = A.mass_total()
-        t += f"| **Total so far** | **{total*1000:.0f} g** |\n"
+        t += f"| **Selected hardware, total** | **{total*1000:.0f} g** |\n"
+        t += f"| {'Payload, 33 cl can'} | {fmt(A.PAYLOAD['can_full_g'], ' g', 0)} |\n"
+
+        mtow = A.PARAMS["MTOW"]
+        if mtow is not None:
+            left = mtow - total - A.PAYLOAD["can_full_g"] / 1000
+            t += (f'\n<p class="generated-note">Structure, battery, wiring and the release '
+                  f'mechanism are not in this table, because none of them has been chosen or '
+                  f'designed. Against the {mtow:.2f} kg ceiling that leaves '
+                  f'<strong>{left*1000:.0f} g</strong> for all of them. Every mass above is a '
+                  f'catalogue figure, not a measurement.</p>\n')
     write("mass-budget.md", t)
 
 
@@ -110,4 +120,5 @@ if __name__ == "__main__":
     print("Regenerating from analysis/aguila.py:")
     decided_table()
     design_point()
+    mass_budget()
     print("Done.")

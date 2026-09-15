@@ -51,6 +51,14 @@ DECIDED = {
     "fpv": "No onboard video in Block 1",
     "donor_policy": "The existing 5-inch FPV quad is not disassembled",
     "yaw_effector": "Tail rotor tilts sideways for yaw; wing rotors are pitch/roll only",
+    "mtow_ceiling": "1.9 kg design ceiling - expected ~1.7 kg; any margin becomes speed or power, never mass",
+    "motor": "T-MOTOR MN3110 KV780, three off - 80 g, 71 mOhm, full published thrust table",
+    "propeller": "11 x 4.2 - T-MOTOR MS1101 polymer/CF, rated to 11,000 RPM",
+    "esc": "Flycolor Raptor 5 G071 35 A 3-6S, three off, one 470 uF 35 V cap each",
+    "battery_cells": "6S - packs already owned. KV780 on 6S overspeeds an 11 in prop, so the "
+                     "autopilot output is capped at 9,000 RPM; verify on the stand before first hover",
+    "avionics": "Pixhawk 6C + PM02 V3 + Micro M10 GNSS + Matek servo BEC - bought on availability, not cost",
+    "servo_count": "Seven - two rotor tilt, one tail yaw tilt, two aileron, one elevator, one release",
 }
 
 #: Payload is the one hard physical number the mission gives us for free.
@@ -72,12 +80,13 @@ PARAMS = {
     "y_motor":      None,   # wing rotor spanwise station, m
     "x_tail_rotor": None,   # tail rotor arm from CG, m
     "tail_tilt_max_deg": None,  # tail rotor's sideways yaw-tilt travel, deg - mechanism not built yet
-    "prop_in":      None,   # REOPENED - three rotors changes the disk loading
+    "prop_in":      11,     # DECIDED: 11 in - MS1101. The 10 in needed ~10,250 RPM for T/W 1.8,
+                            # which is APC's published ceiling for a 10 in multirotor prop
     "n_rotors":     3,      # DECIDED: three rotors
     "rotor_offset": None,   # rotor disk offset ahead of the wing LE, m - sets download
 
     # --- Mass ---
-    "MTOW":         None,   # kg
+    "MTOW":         1.9,    # kg - DECIDED design ceiling; expected ~1.7, margin becomes speed or power
 
     # --- Aerodynamics ---
     "CL_max":       None,   # depends on airfoil - not selected
@@ -89,7 +98,7 @@ PARAMS = {
     "figure_of_merit": 0.494,  # KEPT: calibrated in Rev 0, configuration-independent
     "eta_prop":        None,
     "eta_elec":        None,
-    "batt_cells":      None,   # REOPENED with the motor
+    "batt_cells":      6,      # DECIDED: 6S, packs already owned
     "batt_mAh":        None,
     "batt_dod":        None,
 
@@ -391,7 +400,27 @@ def range_km(hover_s=50):
 #: Add an entry only when you have a real basis for it - a measured part, a
 #: catalogue mass for a component you have actually selected, or an analysis
 #: you have run. An empty mass budget is an honest mass budget.
+#:
+#: Everything below is a CATALOGUE mass for a component that has been selected.
+#: Not one of them has been on a scale yet. Structure, battery, wiring and the
+#: payload are not here, because none of them has been chosen or designed.
 MASS_ITEMS = {
+    "Motors, MN3110 KV780 x3":            0.240,  # 80 g each, bare - leads to be trimmed
+    # MS1101: T-MOTOR's page says 10 g per blade, GetFPV's says 82 g per pair. A 4x
+    # disagreement between two catalogues is not a trustworthy number, so the heavier
+    # reading is carried until a scale settles it. See the propulsion decision.
+    "Propellers, MS1101 11x4.2 x3":       0.123,
+    "Prop adapter, M6 CCW":               0.005,
+    "ESCs, Flycolor Raptor 5 35 A x3":    0.0195,
+    "Capacitors, 470 uF 35 V x3":         0.006,
+    "Flight controller, Pixhawk 6C":      0.035,
+    "Power module, PM02 V3":              0.020,
+    "GNSS and compass, Micro M10":        0.015,
+    "Servo BEC, Matek servo PDB":         0.015,
+    "Tilt servos, AGFRC B26CLM V2 x2":    0.052,
+    "Control servos, JX PDI-1181MG x4":   0.072,
+    "Telemetry radio, air side":          0.020,
+    "Receiver, RadioMaster RP3":          0.002,
 }
 
 

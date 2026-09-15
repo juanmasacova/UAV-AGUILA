@@ -16,3 +16,10 @@
 | Fpv | No onboard video in Block 1 |
 | Donor policy | The existing 5-inch FPV quad is not disassembled |
 | Yaw effector | Tail rotor tilts sideways for yaw; wing rotors are pitch/roll only |
+| Mtow ceiling | 1.9 kg design ceiling - expected ~1.7 kg; any margin becomes speed or power, never mass |
+| Motor | T-MOTOR MN3110 KV780, three off - 80 g, 71 mOhm, full published thrust table |
+| Propeller | 11 x 4.2 - T-MOTOR MS1101 polymer/CF, rated to 11,000 RPM |
+| Esc | Flycolor Raptor 5 G071 35 A 3-6S, three off, one 470 uF 35 V cap each |
+| Battery cells | 6S - packs already owned. KV780 on 6S overspeeds an 11 in prop, so the autopilot output is capped at 9,000 RPM; verify on the stand before first hover |
+| Avionics | Pixhawk 6C + PM02 V3 + Micro M10 GNSS + Matek servo BEC - bought on availability, not cost |
+| Servo count | Seven - two rotor tilt, one tail yaw tilt, two aileron, one elevator, one release |

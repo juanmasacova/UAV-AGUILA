@@ -2,5 +2,20 @@
 
 | Item | Mass |
 |---|---:|
-| 2x motor, iFlight Helion 10 3110 900 Kv | 154 g |
-| **Total so far** | **154 g** |
+| Motors, MN3110 KV780 x3 | 240 g |
+| Propellers, MS1101 11x4.2 x3 | 123 g |
+| Prop adapter, M6 CCW | 5 g |
+| ESCs, Flycolor Raptor 5 35 A x3 | 20 g |
+| Capacitors, 470 uF 35 V x3 | 6 g |
+| Flight controller, Pixhawk 6C | 35 g |
+| Power module, PM02 V3 | 20 g |
+| GNSS and compass, Micro M10 | 15 g |
+| Servo BEC, Matek servo PDB | 15 g |
+| Tilt servos, AGFRC B26CLM V2 x2 | 52 g |
+| Control servos, JX PDI-1181MG x4 | 72 g |
+| Telemetry radio, air side | 20 g |
+| Receiver, RadioMaster RP3 | 2 g |
+| **Selected hardware, total** | **624 g** |
+| Payload, 33 cl can | 385 g |
+
+<p class="generated-note">Structure, battery, wiring and the release mechanism are not in this table, because none of them has been chosen or designed. Against the 1.90 kg ceiling that leaves <strong>891 g</strong> for all of them. Every mass above is a catalogue figure, not a measurement.</p>

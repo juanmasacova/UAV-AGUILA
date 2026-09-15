@@ -108,4 +108,5 @@ plugins:
 nav:
   - Overview: index.md
   - Mission: mission.md
+  - Decisions: decisions.md
   - Notes: blog/index.md
