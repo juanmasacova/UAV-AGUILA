@@ -8,8 +8,8 @@ flight test. This site is the working record — it fills in as the work is done
 !!! info "Revision 1 — reset, September 2026"
 
     The configuration was reopened and changed. The aircraft is now a **fixed wing with three
-    tilting rotors**, not a two-motor tilt-wing. Sizing, structure and hardware are all back to
-    open; nothing has been carried across as a number.
+    tilting rotors**, not a two-motor tilt-wing. Sizing, structure and hardware went back to
+    open; nothing was carried across as a number.
 
 ---
 
@@ -17,8 +17,11 @@ flight test. This site is the working record — it fills in as the work is done
 
 **Mission and requirements: set.** [Read them →](mission.md)
 
-**Everything else: open.** The rotor layout, the download penalty that decides where the rotors
-sit, and every dimension of the aircraft. That work starts now.
+**Revision 1 design: drawn and simulated.** The [interactive aircraft tour](tour/index.html) shows the
+3-D model with every part, 21 simulated tests and what each one found. All of it is simulation:
+nothing has been built or measured yet, so none of its numbers count as verified.
+
+**Everything else: open** until it is measured. The [decision log](decisions.md) lists what is closed.
 
 ---
 

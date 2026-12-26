@@ -107,6 +107,7 @@ plugins:
 # Deliberately small. Sections appear as there is something real to put in them.
 nav:
   - Overview: index.md
+  - Aircraft tour: tour/index.html
   - Mission: mission.md
   - Decisions: decisions.md
   - Notes: blog/index.md
